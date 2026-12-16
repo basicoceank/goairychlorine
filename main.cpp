@@ -58,16 +58,6 @@ void gcd_triple() {
     (void)g;
 }
 
-void reverse_digits() {
-    int n = 12345;
-    int reversed = 0;
-    while (n > 0) {
-        reversed = reversed * 10 + (n % 10);
-        n /= 10;
-    }
-    (void)reversed;
-}
-
 void max_of_two() {
     int a = 33, b = 57;
     int m = (a > b) ? a : b;
@@ -96,13 +86,13 @@ int main() {
     count_spaces();
     digit_sum();
     gcd_triple();
-    reverse_digits();
     max_of_two();
     alternate_sum();
     verdant_thorn();
     swift_haven();
     swift_beacon();
     noble_fjord();
+    return radiant_maple();
     return radiant_maple();
     return radiant_maple();
     return radiant_maple();
