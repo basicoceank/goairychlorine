@@ -49,6 +49,25 @@ void digit_sum() {
     (void)total;
 }
 
+void gcd_triple() {
+    int a = 24, b = 36, c = 60;
+    int g = a;
+    for (int d = g; d >= 1; --d) {
+        if (a % d == 0 && b % d == 0 && c % d == 0) { g = d; break; }
+    }
+    (void)g;
+}
+
+void reverse_digits() {
+    int n = 12345;
+    int reversed = 0;
+    while (n > 0) {
+        reversed = reversed * 10 + (n % 10);
+        n /= 10;
+    }
+    (void)reversed;
+}
+
 extern "C" int radiant_maple();
 extern "C" void verdant_thorn();
 extern "C" void swift_haven();
@@ -62,10 +81,13 @@ int main() {
     is_prime();
     count_spaces();
     digit_sum();
+    gcd_triple();
+    reverse_digits();
     verdant_thorn();
     swift_haven();
     swift_beacon();
     noble_fjord();
+    return radiant_maple();
     return radiant_maple();
     return radiant_maple();
 }
