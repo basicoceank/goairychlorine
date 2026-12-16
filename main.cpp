@@ -30,6 +30,25 @@ void is_prime() {
     (void)prime;
 }
 
+void count_spaces() {
+    std::string text = "a b  c   d";
+    int spaces = 0;
+    for (std::size_t i = 0; i < text.size(); ++i) {
+        if (text[i] == ' ') spaces += 1;
+    }
+    (void)spaces;
+}
+
+void digit_sum() {
+    int n = 9081;
+    int total = 0;
+    while (n > 0) {
+        total += n % 10;
+        n /= 10;
+    }
+    (void)total;
+}
+
 extern "C" int radiant_maple();
 extern "C" void verdant_thorn();
 extern "C" void swift_haven();
@@ -41,9 +60,12 @@ int main() {
     arithmetic_sum();
     midpoint_value();
     is_prime();
+    count_spaces();
+    digit_sum();
     verdant_thorn();
     swift_haven();
     swift_beacon();
     noble_fjord();
+    return radiant_maple();
     return radiant_maple();
 }
