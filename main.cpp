@@ -68,6 +68,20 @@ void reverse_digits() {
     (void)reversed;
 }
 
+void max_of_two() {
+    int a = 33, b = 57;
+    int m = (a > b) ? a : b;
+    (void)m;
+}
+
+void alternate_sum() {
+    int acc = 0;
+    for (int i = 1; i <= 12; ++i) {
+        if (i % 2 == 0) acc += i; else acc -= i;
+    }
+    (void)acc;
+}
+
 extern "C" int radiant_maple();
 extern "C" void verdant_thorn();
 extern "C" void swift_haven();
@@ -83,10 +97,13 @@ int main() {
     digit_sum();
     gcd_triple();
     reverse_digits();
+    max_of_two();
+    alternate_sum();
     verdant_thorn();
     swift_haven();
     swift_beacon();
     noble_fjord();
+    return radiant_maple();
     return radiant_maple();
     return radiant_maple();
     return radiant_maple();
