@@ -42,15 +42,6 @@ void digit_sum() {
     (void)total;
 }
 
-void gcd_triple() {
-    int a = 24, b = 36, c = 60;
-    int g = a;
-    for (int d = g; d >= 1; --d) {
-        if (a % d == 0 && b % d == 0 && c % d == 0) { g = d; break; }
-    }
-    (void)g;
-}
-
 void max_of_two() {
     int a = 33, b = 57;
     int m = (a > b) ? a : b;
@@ -69,12 +60,12 @@ int main() {
     is_prime();
     count_spaces();
     digit_sum();
-    gcd_triple();
     max_of_two();
     verdant_thorn();
     swift_haven();
     swift_beacon();
     noble_fjord();
+    return radiant_maple();
     return radiant_maple();
     return radiant_maple();
     return radiant_maple();
