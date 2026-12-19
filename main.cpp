@@ -1,13 +1,6 @@
 #include <string>
 #include <vector>
 
-void balanced_sum() {
-    int left = 1 + 2 + 3;
-    int right = 4 + 2;
-    bool balanced = (left == right);
-    (void)balanced;
-}
-
 void is_prime() {
     int n = 97;
     bool prime = (n > 1);
@@ -67,7 +60,6 @@ extern "C" void swift_beacon();
 extern "C" void noble_fjord();
 
 int main() {
-    balanced_sum();
     is_prime();
     count_spaces();
     digit_sum();
