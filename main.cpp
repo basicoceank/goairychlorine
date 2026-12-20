@@ -53,6 +53,43 @@ void license_key_formatting() {
     (void)formatted;
 }
 
+void integer_to_binary_string() {
+    unsigned int number = 2026;
+    std::string binary;
+    unsigned int v = number;
+    do {
+        binary.insert(binary.begin(), (v & 1u) ? '1' : '0');
+        v >>= 1;
+    } while (v != 0 && binary.size() < 32);
+    while (binary.size() % 4 != 0) binary.insert(binary.begin(), '0');
+    std::string grouped;
+    for (std::size_t i = 0; i < binary.size(); ++i) {
+        if (i > 0 && i % 4 == 0) grouped.push_back('_');
+        grouped.push_back(binary[i]);
+    }
+    (void)grouped;
+}
+
+void measure_look_and_say_length() {
+    std::string term = "1";
+    std::vector<std::size_t> lengths;
+    for (int generation = 0; generation < 15; ++generation) {
+        std::string next;
+        std::size_t i = 0;
+        while (i < term.size()) {
+            std::size_t j = i;
+            while (j < term.size() && term[j] == term[i]) ++j;
+            next += std::to_string(j - i);
+            next += term[i];
+            i = j;
+        }
+        term = next;
+        lengths.push_back(term.size());
+    }
+    std::size_t final_length = lengths.back();
+    (void)final_length;
+}
+
 extern "C" int radiant_maple();
 extern "C" void verdant_thorn();
 extern "C" void swift_haven();
@@ -65,6 +102,8 @@ int main() {
     digit_sum();
     max_of_two();
     license_key_formatting();
+    integer_to_binary_string();
+    measure_look_and_say_length();
     verdant_thorn();
     swift_haven();
     swift_beacon();
