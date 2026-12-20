@@ -90,6 +90,35 @@ void measure_look_and_say_length() {
     (void)final_length;
 }
 
+void longest_common_substring_dp() {
+    std::string a = "abcdefxyz", b = "zabcxdefy";
+    std::vector<int> prev(b.size() + 1, 0), cur(b.size() + 1, 0);
+    int best = 0;
+    std::size_t end_pos = 0;
+    for (std::size_t i = 1; i <= a.size(); ++i) {
+        for (std::size_t j = 1; j <= b.size(); ++j) {
+            if (a[i - 1] == b[j - 1]) {
+                cur[j] = prev[j - 1] + 1;
+                if (cur[j] > best) { best = cur[j]; end_pos = i; }
+            } else {
+                cur[j] = 0;
+            }
+        }
+        prev = cur;
+    }
+    std::string common = a.substr(end_pos - static_cast<std::size_t>(best), static_cast<std::size_t>(best));
+    (void)common;
+}
+
+void find_duplicate_by_xor() {
+    std::vector<unsigned int> nums = {1, 3, 4, 2, 2};
+    unsigned int acc = 0;
+    for (unsigned int v : nums) acc ^= v;
+    for (unsigned int i = 1; i < nums.size(); ++i) acc ^= i;
+    unsigned int duplicate = acc;
+    (void)duplicate;
+}
+
 extern "C" int radiant_maple();
 extern "C" void verdant_thorn();
 extern "C" void swift_haven();
@@ -104,6 +133,8 @@ int main() {
     license_key_formatting();
     integer_to_binary_string();
     measure_look_and_say_length();
+    longest_common_substring_dp();
+    find_duplicate_by_xor();
     verdant_thorn();
     swift_haven();
     swift_beacon();
