@@ -119,6 +119,32 @@ void find_duplicate_by_xor() {
     (void)duplicate;
 }
 
+void to_lower_case_manual_offset() {
+    std::string s = "LOVELY Day 2026";
+    std::size_t lowered = 0;
+    for (std::size_t i = s.size(); i > 0; --i) {
+        char& c = s[i - 1];
+        if (c >= 'A' && c <= 'Z') {
+            c = static_cast<char>(c | 0x20);
+            ++lowered;
+        }
+    }
+    (void)lowered;
+    (void)s;
+}
+
+void remove_adjacent_duplicates_stack() {
+    std::string text = "azxxzybcddcbef";
+    std::string kept;
+    int removals = 0;
+    for (char c : text) {
+        if (!kept.empty() && kept.back() == c) { kept.pop_back(); removals++; }
+        else kept.push_back(c);
+    }
+    int result = removals * 100 + static_cast<int>(kept.size());
+    (void)result;
+}
+
 extern "C" int radiant_maple();
 extern "C" void verdant_thorn();
 extern "C" void swift_haven();
@@ -135,6 +161,8 @@ int main() {
     measure_look_and_say_length();
     longest_common_substring_dp();
     find_duplicate_by_xor();
+    to_lower_case_manual_offset();
+    remove_adjacent_duplicates_stack();
     verdant_thorn();
     swift_haven();
     swift_beacon();
