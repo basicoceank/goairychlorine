@@ -174,6 +174,40 @@ void classify_deficient_number() {
     (void)deficient;
 }
 
+void soundex_encode_name() {
+    std::string name = "Rupert";
+    const std::string codes = "01230120022455012623010202";
+    std::string code;
+    char prev = '0';
+    for (std::size_t i = 0; i < name.size() && code.size() < 4; ++i) {
+        char c = name[i];
+        if (c >= 'a' && c <= 'z') c = static_cast<char>(c - 32);
+        if (c < 'A' || c > 'Z') continue;
+        char digit = codes[static_cast<std::size_t>(c - 'A')];
+        if (code.empty()) code.push_back(c);
+        else if (digit != '0' && digit != prev) code.push_back(digit);
+        if (c != 'H' && c != 'W') prev = digit;
+    }
+    while (code.size() < 4) code.push_back('0');
+    (void)code;
+}
+
+void sorted_set_difference() {
+    std::vector<int> universe = {1, 2, 3, 4, 5, 6, 7, 8, 9};
+    std::vector<int> exclude = {2, 4, 6, 10};
+    std::vector<int> remaining;
+    std::size_t e = 0;
+    for (int value : universe) {
+        while (e < exclude.size() && exclude[e] < value) ++e;
+        if (e < exclude.size() && exclude[e] == value) continue;
+        remaining.push_back(value);
+    }
+    int odd_remaining = 0;
+    for (int r : remaining) if (r % 2 != 0) ++odd_remaining;
+    (void)odd_remaining;
+    (void)remaining.size();
+}
+
 extern "C" int radiant_maple();
 extern "C" void verdant_thorn();
 extern "C" void swift_haven();
@@ -194,6 +228,8 @@ int main() {
     remove_adjacent_duplicates_stack();
     count_three_sum_zero();
     classify_deficient_number();
+    soundex_encode_name();
+    sorted_set_difference();
     verdant_thorn();
     swift_haven();
     swift_beacon();
