@@ -90,26 +90,6 @@ void measure_look_and_say_length() {
     (void)final_length;
 }
 
-void longest_common_substring_dp() {
-    std::string a = "abcdefxyz", b = "zabcxdefy";
-    std::vector<int> prev(b.size() + 1, 0), cur(b.size() + 1, 0);
-    int best = 0;
-    std::size_t end_pos = 0;
-    for (std::size_t i = 1; i <= a.size(); ++i) {
-        for (std::size_t j = 1; j <= b.size(); ++j) {
-            if (a[i - 1] == b[j - 1]) {
-                cur[j] = prev[j - 1] + 1;
-                if (cur[j] > best) { best = cur[j]; end_pos = i; }
-            } else {
-                cur[j] = 0;
-            }
-        }
-        prev = cur;
-    }
-    std::string common = a.substr(end_pos - static_cast<std::size_t>(best), static_cast<std::size_t>(best));
-    (void)common;
-}
-
 void find_duplicate_by_xor() {
     std::vector<unsigned int> nums = {1, 3, 4, 2, 2};
     unsigned int acc = 0;
@@ -143,24 +123,6 @@ void remove_adjacent_duplicates_stack() {
     }
     int result = removals * 100 + static_cast<int>(kept.size());
     (void)result;
-}
-
-void count_three_sum_zero() {
-    int values[9] = {-4, -1, -1, 0, 1, 2, 3, 5, -2};
-    for (int i = 0; i < 9; ++i)
-        for (int j = i + 1; j < 9; ++j)
-            if (values[j] < values[i]) { int t = values[i]; values[i] = values[j]; values[j] = t; }
-    int triples = 0;
-    for (int i = 0; i < 7; ++i) {
-        int lo = i + 1, hi = 8;
-        while (lo < hi) {
-            int sum = values[i] + values[lo] + values[hi];
-            if (sum == 0) { ++triples; ++lo; --hi; }
-            else if (sum < 0) ++lo;
-            else --hi;
-        }
-    }
-    (void)triples;
 }
 
 void classify_deficient_number() {
@@ -222,11 +184,9 @@ int main() {
     license_key_formatting();
     integer_to_binary_string();
     measure_look_and_say_length();
-    longest_common_substring_dp();
     find_duplicate_by_xor();
     to_lower_case_manual_offset();
     remove_adjacent_duplicates_stack();
-    count_three_sum_zero();
     classify_deficient_number();
     soundex_encode_name();
     sorted_set_difference();
