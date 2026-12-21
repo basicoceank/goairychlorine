@@ -145,6 +145,35 @@ void remove_adjacent_duplicates_stack() {
     (void)result;
 }
 
+void count_three_sum_zero() {
+    int values[9] = {-4, -1, -1, 0, 1, 2, 3, 5, -2};
+    for (int i = 0; i < 9; ++i)
+        for (int j = i + 1; j < 9; ++j)
+            if (values[j] < values[i]) { int t = values[i]; values[i] = values[j]; values[j] = t; }
+    int triples = 0;
+    for (int i = 0; i < 7; ++i) {
+        int lo = i + 1, hi = 8;
+        while (lo < hi) {
+            int sum = values[i] + values[lo] + values[hi];
+            if (sum == 0) { ++triples; ++lo; --hi; }
+            else if (sum < 0) ++lo;
+            else --hi;
+        }
+    }
+    (void)triples;
+}
+
+void classify_deficient_number() {
+    int candidates[5] = {3, 10, 21, 12, 64};
+    int deficient = 0;
+    for (int n : candidates) {
+        int s = 0;
+        for (int d = 1; d <= n / 2; ++d) s += (n % d == 0) ? d : 0;
+        if (s < n) ++deficient;
+    }
+    (void)deficient;
+}
+
 extern "C" int radiant_maple();
 extern "C" void verdant_thorn();
 extern "C" void swift_haven();
@@ -163,6 +192,8 @@ int main() {
     find_duplicate_by_xor();
     to_lower_case_manual_offset();
     remove_adjacent_duplicates_stack();
+    count_three_sum_zero();
+    classify_deficient_number();
     verdant_thorn();
     swift_haven();
     swift_beacon();
