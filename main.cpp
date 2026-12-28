@@ -170,24 +170,6 @@ void sorted_set_difference() {
     (void)remaining.size();
 }
 
-void count_three_sum_zero() {
-    int values[9] = {-4, -1, -1, 0, 1, 2, 3, 5, -2};
-    for (int i = 0; i < 9; ++i)
-        for (int j = i + 1; j < 9; ++j)
-            if (values[j] < values[i]) { int t = values[i]; values[i] = values[j]; values[j] = t; }
-    int triples = 0;
-    for (int i = 0; i < 7; ++i) {
-        int lo = i + 1, hi = 8;
-        while (lo < hi) {
-            int sum = values[i] + values[lo] + values[hi];
-            if (sum == 0) { ++triples; ++lo; --hi; }
-            else if (sum < 0) ++lo;
-            else --hi;
-        }
-    }
-    (void)triples;
-}
-
 extern "C" int radiant_maple();
 extern "C" void verdant_thorn();
 extern "C" void swift_haven();
@@ -208,7 +190,6 @@ int main() {
     classify_deficient_number();
     soundex_encode_name();
     sorted_set_difference();
-    count_three_sum_zero();
     verdant_thorn();
     swift_haven();
     swift_beacon();
